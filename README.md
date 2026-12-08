@@ -115,8 +115,8 @@ backend/
   kg_creator/           # Phased graph construction modules
 frontend/
   src/                  # React + D3 visualization
-processed_grobid_pdfs/  # Parsed publication text (now versioned)
-backend/SB_publications/pdfs/  # Source PDFs (now versioned; consider LFS)
+backend/processed_grobid_pdfs/  # Parsed text and graph phases per paper (figures not versioned)
+backend/SB_publications/pdfs/   # Source PDFs (not versioned; download_pdfs.py fetches them)
 output/                 # Generated summaries, status JSONs
 neo4j_export/           # Cypher export artifacts
 ```
@@ -223,17 +223,13 @@ Recommendations:
 ---
 
 ## 📦 Large Files & PDFs
-Now versioning:
-- `processed_grobid_pdfs/`
-- `backend/SB_publications/pdfs/`
-
-Consider enabling Git LFS for PDF + large JSON artifacts:
-```bash
-git lfs install
-git lfs track "*.pdf"
-git add .gitattributes
-git commit -m "Enable LFS for PDFs"
-```
+The repository keeps the parsed text and the graph outputs in `backend/processed_grobid_pdfs/`, which
+the API reads. It does not keep the source PDFs or the figures extracted from them, which made the
+repository close to 400 MB:
+- `backend/SB_publications/pdfs/`: fetch them with `download_pdfs.py` (below).
+- `backend/processed_grobid_pdfs/<PMCID>/summary_and_content/figures/`: `backend/full_pipeline.py`
+  extracts them again from the PDFs. The frontend does not use them; only the `/api/paper/{pmcid}/figures`
+  endpoints serve them.
 
 ### 📥 PDF Download / Redownload
 The repository includes a robust downloader at `backend/SB_publications/download_pdfs.py` for retrieving (or reconstructing) the NASA Space Biology PMC PDFs. You can safely remove local PDFs later and regenerate them using this script.

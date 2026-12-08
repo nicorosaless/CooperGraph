@@ -106,3 +106,7 @@ log/
 ############# 11. Misc ###########################
 # If you later want to version a specific file inside these dirs
 # use !pattern to unignore explicitly.
+
+############# Source PDFs and extracted figures (regenerable, see README) #############
+backend/SB_publications/pdfs/
+backend/processed_grobid_pdfs/*/summary_and_content/figures/
